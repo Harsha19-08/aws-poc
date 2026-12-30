@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="TicketDesk — a small IT support ticket tracker.">
+  <title>TicketDesk — IT Support Tracker</title>
+  <link rel="stylesheet" href="/styles.css">
+  <style>
+/* TicketDesk monochrome theme */
+:root {
+  --bg: #f4f4f5;
+  --surface: #ffffff;
+  --surface-alt: #fafafa;
+  --border: #e4e4e7;
+  --border-strong: #d4d4d8;
+  --text: #09090b;
+  --muted: #52525b;
+  --accent: #18181b;
+  --accent-hover: #000000;
+  --accent-soft: #f4f4f5;
+  --radius: 10px;
+  --radius-lg: 16px;
+  --shadow: 0 1px 2px rgba(16, 24, 40, .05), 0 4px 16px rgba(16, 24, 40, .05);
+  --font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 400 14px/1.55 var(--font);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Skip link */
+body .skip-link { position: absolute; left: 16px; top: -60px; z-index: 30; padding: 8px 14px; background: var(--accent); color: #fff; border-radius: var(--radius); }
+body .skip-link:focus { top: 12px; }
+
+/* Header */
+body .site-header {
+  position: sticky; top: 0; z-index: 20;
+  margin: 0; padding: 0;
+  background: rgba(255, 255, 255, .88);
+  color: var(--text);
+  border-bottom: 1px solid var(--border);
+  box-shadow: none;
+  backdrop-filter: blur(10px);
+}
+body .header-inner { max-width: 1280px; height: 64px; margin: 0 auto; padding: 0 24px; display: flex; align-items: center; justify-content: space-between; }
+body .brand { display: flex; align-items: center; gap: 12px; }
+body .brand-mark { display: grid; place-items: center; width: 38px; height: 38px; border-radius: var(--radius); background: linear-gradient(135deg, #52525b, #000000); color: #fff; font-weight: 700; font-size: 14px; }
+body .brand-name { margin: 0; font-size: 17px; font-weight: 700; letter-spacing: -.01em; color: var(--text); }
+body .brand-tagline { margin: 0; font-size: 12px; color: var(--muted); }
+body .user-chip { display: flex; align-items: center; gap: 8px; padding: 6px 14px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); color: var(--text); font-size: 13px; font-weight: 500; }
+body .user-dot { width: 8px; height: 8px; border-radius: 50%; background: #fafafa; box-shadow: 0 0 0 3px #3f3f46; }
+
+/* Layout */
+body .page { max-width: 1280px; margin: 0 auto; padding: 28px 24px 48px; display: flex; flex-direction: column; gap: 24px; }
+body .workspace { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 24px; align-items: start; margin: 0; }
+body .column-left { display: flex; flex-direction: column; gap: 24px; min-width: 0; }
+body .card { margin: 0; padding: 24px; min-width: 0; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow); }
+body .detail-card { position: sticky; top: 88px; max-height: calc(100vh - 112px); overflow: auto; }
+
+/* Headings */
+body .section-heading { margin: 0 0 18px; }
+body .section-title, body .detail-panel-title { margin: 0; font-size: 16px; font-weight: 650; letter-spacing: -.01em; color: var(--text); }
+body .section-subtitle { margin: 2px 0 0; font-size: 13px; color: var(--muted); }
+body .detail-panel-title { padding-bottom: 14px; margin-bottom: 18px; border-bottom: 1px solid var(--border); }
+
+/* Forms */
+body .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+body .field-wide { grid-column: 1 / -1; }
+body .field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+body label { font-size: 12.5px; font-weight: 600; color: #27272a; }
+body :is(input:not([type="file"], [type="checkbox"], [type="radio"]), select, textarea) {
+  width: 100%; min-height: 40px; padding: 9px 12px;
+  font: inherit; color: var(--text); background: var(--surface);
+  border: 1px solid var(--border-strong); border-radius: var(--radius);
+  transition: border-color .15s, box-shadow .15s;
+}
+body textarea { min-height: 92px; resize: vertical; }
+body :is(input, select, textarea):hover { border-color: #a1a1aa; }
+body :is(input, select, textarea):focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(9, 9, 11, .14); }
+body ::placeholder { color: #8b8b94; }
+body .form-actions { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+body .form-feedback { font-size: 13px; }
+
+/* Buttons */
+body button { font: inherit; border-radius: var(--radius); cursor: pointer; transition: background-color .15s, border-color .15s, box-shadow .15s; }
+body button:disabled { cursor: not-allowed; opacity: .55; }
+body .btn { min-height: 40px; padding: 8px 18px; font-weight: 600; }
+body .btn-primary { background: var(--accent); border: 1px solid var(--accent); color: #fff; box-shadow: 0 1px 2px rgba(0, 0, 0, .3); }
+body .btn-primary:hover:not(:disabled) { background: var(--accent-hover); border-color: var(--accent-hover); }
+body :is(button, a, [tabindex]):focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* Filters */
+body .filter-bar { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 0 0 18px; padding: 14px; background: var(--surface-alt); border: 1px solid var(--border); border-radius: 12px; }
+
+/* Content rendered by app.js */
+body :is(#tickets-region, #detail-panel) table { width: 100%; border-collapse: collapse; }
+body :is(#tickets-region, #detail-panel) th { text-align: left; padding: 10px 12px; font-size: 12px; font-weight: 600; color: var(--muted); border-bottom: 1px solid var(--border); }
+body :is(#tickets-region, #detail-panel) td { padding: 12px; border-bottom: 1px solid var(--border); }
+body #tickets-region tbody tr:hover { background: var(--accent-soft); }
+body #dashboard-body { font-variant-numeric: tabular-nums; }
+
+/* Empty state */
+body .detail-empty { text-align: center; padding: 48px 16px; color: var(--muted); }
+body .detail-empty-icon { display: grid; place-items: center; width: 56px; height: 56px; margin: 0 auto 16px; border-radius: 16px; background: var(--accent-soft); color: var(--accent); font-size: 24px; font-weight: 700; }
+body .detail-empty h3 { margin: 0 0 6px; font-size: 15px; color: var(--text); }
+body .detail-empty p { max-width: 34ch; margin: 0 auto; }
+
+/* Responsive */
+@media (max-width: 960px) {
+  body .workspace { grid-template-columns: minmax(0, 1fr); }
+  body .detail-card { position: static; max-height: none; }
+}
+@media (max-width: 600px) {
+  body .page { padding: 16px 16px 32px; gap: 16px; }
+  body .header-inner { padding: 0 16px; }
+  body .card { padding: 18px; }
+  body .form-grid, body .filter-bar { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* Black header */
+body .site-header { background: #09090b; border-bottom-color: #27272a; }
+body .brand-name { color: #fff; }
+body .brand-tagline { color: #a1a1aa; }
+body .brand-mark { background: #fff; color: #09090b; }
+body .user-chip { background: #18181b; border-color: #3f3f46; color: #fafafa; }
+body .card.dashboard { border-top: 3px solid #09090b; }
+
+/* Keep colors coming from styles.css / app.js in greyscale */
+#dashboard-body, #tickets-region, #detail-panel { filter: grayscale(1); }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">TD</span>
+        <div class="brand-text">
+          <h1 class="brand-name">TicketDesk</h1>
+          <p class="brand-tagline">IT support tracker</p>
+        </div>
+      </div>
+      <div class="user-chip" title="Stub demo user">
+        <span class="user-dot" aria-hidden="true"></span>
+        <span>demo-user</span>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="page">
+    <section class="card dashboard" aria-labelledby="dashboard-title">
+      <div class="section-heading">
+        <h2 id="dashboard-title" class="section-title">Overview</h2>
+        <p class="section-subtitle">Live ticket counts across the support queue.</p>
+      </div>
+      <div id="dashboard-body" aria-live="polite"></div>
+    </section>
+
+    <div class="workspace">
+      <div class="column-left">
+        <section class="card create-card" aria-labelledby="create-ticket-title">
+          <div class="section-heading">
+            <h2 id="create-ticket-title" class="section-title">Create a ticket</h2>
+            <p class="section-subtitle">Log a new IT issue. New tickets start as Open.</p>
+          </div>
+          <form id="create-ticket-form" class="form-grid" novalidate>
+            <div class="field field-wide">
+              <label for="ticket-title">Title</label>
+              <input id="ticket-title" name="title" type="text" maxlength="200" placeholder="Short summary, e.g. Laptop will not boot" autocomplete="off" required>
+            </div>
+            <div class="field field-wide">
+              <label for="ticket-description">Description</label>
+              <textarea id="ticket-description" name="description" rows="3" placeholder="What happened, and what have you tried?" required></textarea>
+            </div>
+            <div class="field">
+              <label for="ticket-category">Category</label>
+              <select id="ticket-category" name="category" required>
+                <option value="HARDWARE">Hardware</option>
+                <option value="SOFTWARE">Software</option>
+                <option value="NETWORK">Network</option>
+                <option value="ACCESS">Access</option>
+                <option value="OTHER">Other</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="ticket-priority">Priority</label>
+              <select id="ticket-priority" name="priority" required>
+                <option value="LOW">Low</option>
+                <option value="MEDIUM" selected>Medium</option>
+                <option value="HIGH">High</option>
+                <option value="URGENT">Urgent</option>
+              </select>
+            </div>
+            <div class="field-wide form-actions">
+              <button type="submit" id="create-submit" class="btn btn-primary">Create ticket</button>
+              <span id="create-feedback" class="form-feedback" aria-live="polite"></span>
+            </div>
+          </form>
+        </section>
+
+        <section class="card list-card" aria-labelledby="tickets-title">
+          <div class="section-heading">
+            <h2 id="tickets-title" class="section-title">Tickets</h2>
+            <p class="section-subtitle">Filter the queue, then select a ticket to open its details.</p>
+          </div>
+
+          <div class="filter-bar" role="group" aria-label="Filter tickets">
+            <div class="field">
+              <label for="filter-status">Status</label>
+              <select id="filter-status">
+                <option value="">All statuses</option>
+                <option value="OPEN">Open</option>
+                <option value="IN_PROGRESS">In Progress</option>
+                <option value="RESOLVED">Resolved</option>
+                <option value="CLOSED">Closed</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="filter-priority">Priority</label>
+              <select id="filter-priority">
+                <option value="">All priorities</option>
+                <option value="LOW">Low</option>
+                <option value="MEDIUM">Medium</option>
+                <option value="HIGH">High</option>
+                <option value="URGENT">Urgent</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="filter-category">Category</label>
+              <select id="filter-category">
+                <option value="">All categories</option>
+                <option value="HARDWARE">Hardware</option>
+                <option value="SOFTWARE">Software</option>
+                <option value="NETWORK">Network</option>
+                <option value="ACCESS">Access</option>
+                <option value="OTHER">Other</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="tickets-region" aria-live="polite"></div>
+        </section>
+      </div>
+
+      <section class="card detail-card" id="detail-card" aria-labelledby="detail-panel-heading">
+        <h2 id="detail-panel-heading" class="detail-panel-title">Ticket details</h2>
+        <div id="detail-panel">
+          <div class="detail-empty">
+            <div class="detail-empty-icon" aria-hidden="true">#</div>
+            <h3>Select a ticket</h3>
+            <p>Choose a ticket from the list to see its description, comments, status steps, and attachment.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="/app.js" defer></script>
+</body>
+</html>
